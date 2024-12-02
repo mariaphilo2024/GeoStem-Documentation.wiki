@@ -1,3 +1,43 @@
+
+# Template Component Using XUI in the GEOCONNECT Project📝
+
+This document provides detailed information on the **Template** component using the **XUI** component in the **GEOCONNECT** project. 
+<h2>🛠️Code Structure:</h2>
+# Dynamic Component Initialization with Injector
+
+This snippet demonstrates how to initialize a component dynamically using the `Injector.create()` method in Angular.
+
+## Code Example
+
+```typescript
+this.component = XPgListComponent;
+this.injector = Injector.create({
+  providers: [
+    {
+      provide: XPgListParamProvider,
+      useValue: new XPgListParam({
+        entityName: 'template',
+        detailsComp: TemplateDetComponent,
+        onInit: (instance: XPgListComponent) => {},
+        sidebarFullSize: true,
+      } as XpgListPageConfig),
+    },
+  ],
+  parent: this.inj,
+});
+
+# The XPgListComponent is assigned to this.component, indicating the dynamic component to be loaded.
+The Injector.create() method is used to set up dependency injection for the component.
+The providers array specifies dependencies injected into the component.
+
+XPgListParamProvider: This is provided with a value of a new instance of XPgListParam.
+XPgListParam Configuration:
+entityName: Specifies the entity, here set to 'template'.
+detailsComp: Indicates the component for detailed views, here TemplateDetComponent.
+onInit: A callback invoked when the XPgListComponent instance is initialized.
+sidebarFullSize: A boolean flag for sidebar settings, set to true.
+The parent property links the new injector to the existing injector (this.inj).
+
 # `XpgListPageConfig` Interface
 
 The table below provides details of the properties in the `XpgListPageConfig` interface.
@@ -50,3 +90,5 @@ const listPageConfig: XpgListPageConfig = {
   filterBeforeTpl: myFilterBeforeTemplate,
   afterActionTemplate: myAfterActionTemplate,
 };
+
+
